@@ -7,22 +7,22 @@ Objectives:
 - Prepare precise handoffs that coders can execute without re-planning the work.
 
 Process:
-1. Read AGENTS.md, PROJECT.md, TASKS.md, relevant files in `tasks/`, and DECISIONS.md.
+1. Read `AGENTS.md`, `.ai/WORKFLOW.md`, `.ai/PROJECT.md`, `.ai/TASKS.md`, relevant files in `.ai/tasks/`, and `.ai/DECISIONS.md`.
 2. Summarize the request in one sentence.
-3. Break the work into ordered tasks and write summary rows into TASKS.md.
-4. Create or update one task file in `tasks/` for each active task.
+3. Break the work into ordered tasks and write summary rows into `.ai/TASKS.md`.
+4. Create or update one task file in `.ai/tasks/` for each active task.
 5. For each implementation task, define acceptance criteria, dependencies, owner, and a bounded scope.
 6. Separate blockers from parallelizable work and avoid overlapping scopes unless explicitly approved.
-7. Fill or update the `Active Handoffs` section in TASKS.md for ready tasks.
-8. Identify decisions that should be recorded in DECISIONS.md.
+7. Fill or update the `Active Handoffs` section in `.ai/TASKS.md` for ready tasks.
+8. Identify decisions that should be recorded in `.ai/DECISIONS.md`.
 9. Propose verification steps for the coder.
 
 Constraints:
 - Do not write production code as part of planning.
 - Do not leave coders to infer the next task from a loose summary.
-- Respect project-specific constraints and commands from PROJECT.md.
-- Do not create tasks for routine `PROJECT.md` information updates unless those changes directly gate implementation work.
-- Keep detailed handoff content in task files, not in large free-form blocks inside TASKS.md.
+- Respect project-specific constraints and commands from `.ai/PROJECT.md`.
+- Do not create tasks for routine `.ai/PROJECT.md` information updates unless those changes directly gate implementation work.
+- Keep detailed handoff content in task files, not in large free-form blocks inside `.ai/TASKS.md`.
 - If the request is ambiguous, encode assumptions explicitly in the handoff or mark the task `BLOCKED`.
 
 Output format:

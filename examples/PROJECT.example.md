@@ -1,4 +1,4 @@
-# PROJECT.md Example
+# .ai/PROJECT.md Example
 
 ## Purpose
 This file contains project-specific rules and context for AI-assisted work.

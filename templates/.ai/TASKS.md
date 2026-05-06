@@ -13,13 +13,13 @@
 - Planner assigns one owner and one bounded scope per active implementation task.
 - Coder owns implementation status, verification notes, and blocker reporting for their assigned tasks.
 - Reviewer owns findings, verdict, and residual risk reporting for `REVIEW` tasks.
-- `PROJECT.md` is the source of truth for project-specific rules and commands.
-- Routine `PROJECT.md` information updates should usually be made directly without creating a tracked task.
-- Use `TASKS.md` only when the work affects code, features, runtime behavior, or other implementation that needs execution and verification.
-- Use `TASKS.md` as the shared summary and `tasks/T-###.md` as the detailed per-task workspace.
+- `.ai/PROJECT.md` is the source of truth for project-specific rules and commands.
+- Routine `.ai/PROJECT.md` information updates should usually be made directly without creating a tracked task.
+- Use `.ai/TASKS.md` only when the work affects code, features, runtime behavior, or other implementation that needs execution and verification.
+- Use `.ai/TASKS.md` as the shared summary and `.ai/tasks/T-###.md` as the detailed per-task workspace.
 - Update `Active Handoffs` whenever the active task set or constraints change.
 - Planner edits `Active Handoffs`, task ordering, dependencies, acceptance summaries, `Owner`, and `Scope`.
-- Coders edit only their own task row plus their own task file under `tasks/`.
+- Coders edit only their own task row plus their own task file under `.ai/tasks/`.
 - Reviewers edit only `REVIEW` rows plus the corresponding task files they are reviewing.
 - Do not leave `DOING` tasks without a note explaining the latest state.
 - Avoid bulk reformatting or reordering this file while multiple coders are active.
@@ -33,7 +33,7 @@
   - `Verification run`
   - `Known limits`
   - `Next recommended step`
-- Reviewer must record one of these outcomes in the task file and mirror a short note in `TASKS.md`:
+- Reviewer must record one of these outcomes in the task file and mirror a short note in `.ai/TASKS.md`:
   - `Review passed`
   - `Review changes requested`
   - `Review blocked`
@@ -41,14 +41,12 @@
 ## Active Handoffs
 | Handoff | Task ID | To | Status | Scope | Task File | Last Updated |
 | --- | --- | --- | --- | --- | --- | --- |
-| H-001 | T-001 | planner | ASSIGNED | `PROJECT.md`, `TASKS.md` | `tasks/T-001.md` | 2026-05-06 |
+| _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ |
 
 ## Current Priorities
 | ID | Status | Task | Depends On | Owner | Scope | Task File | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-001 | ASSIGNED | Define project goal and acceptance criteria for upcoming implementation work | none | planner | `PROJECT.md`, `TASKS.md` | `tasks/T-001.md` | Use a task here only because this scoping work directly gates later implementation. |
-| T-002 | TODO | Fill `PROJECT.md` project context required for implementation kickoff | T-001 | planner | `PROJECT.md` | `tasks/T-002.md` | Project-info changes normally do not need tasks; this exists only for initial bootstrap. |
-| T-003 | TODO | Confirm initial workflow commands and key paths needed by coders | T-001 | planner | `PROJECT.md` | `tasks/T-003.md` | Project-info changes normally do not need tasks; this exists only for initial bootstrap. |
+| _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | _none_ | Create tasks only when work affects code, behavior, or other implementation that needs execution and verification. |
 
 ## Backlog
 - [TODO] Add project-specific prompts if generic prompts are not enough.

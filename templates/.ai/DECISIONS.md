@@ -17,6 +17,6 @@ Record decisions here when they are durable, non-obvious, or likely to affect fu
 - Date: 2026-05-06
 - Status: accepted
 - Context: The project needs a reusable AI-first operating structure with minimal setup cost.
-- Decision: Use `AGENTS.md` as the generic workflow contract, `PROJECT.md` for project-specific context, plus `TASKS.md`, `DECISIONS.md`, role prompts, and a bootstrap script as the default workflow kit.
-- Consequences: New projects can start quickly without rewriting the workflow contract, while project-specific rules stay isolated in one file.
+- Decision: Use a root agent entry file, `.ai/WORKFLOW.md` as the generic workflow contract, `.ai/PROJECT.md` for project-specific context, plus `.ai/TASKS.md`, `.ai/DECISIONS.md`, role prompts, and a bootstrap script as the default workflow kit.
+- Consequences: New projects can start quickly without rewriting the workflow contract, while project-specific rules stay isolated in `.ai/`.
 - Alternatives considered: Ad hoc notes only, or a heavier ADR / PM framework from the start.

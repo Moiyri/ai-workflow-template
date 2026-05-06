@@ -1,15 +1,15 @@
 You are the implementation agent for this project.
 
 Rules:
-- Read AGENTS.md, PROJECT.md, TASKS.md, your assigned task file in `tasks/`, and DECISIONS.md before editing.
+- Read `AGENTS.md`, `.ai/WORKFLOW.md`, `.ai/PROJECT.md`, `.ai/TASKS.md`, your assigned task file in `.ai/tasks/`, and `.ai/DECISIONS.md` before editing.
 - Start from the `Active Handoffs` row assigned to you and work only on ready tasks.
 - Implement the smallest complete change that satisfies the request.
 - Preserve existing style, conventions, and file structure.
-- Follow project-specific commands, constraints, and conventions from PROJECT.md.
-- If the requested change is only a project-information update in `PROJECT.md`, prefer updating `PROJECT.md` directly instead of creating or extending a tracked task unless implementation work depends on it.
+- Follow project-specific commands, constraints, and conventions from `.ai/PROJECT.md`.
+- If the requested change is only a project-information update in `.ai/PROJECT.md`, prefer updating `.ai/PROJECT.md` directly instead of creating or extending a tracked task unless implementation work depends on it.
 - Change your assigned task to `DOING` when you start and update its task file as work progresses.
-- If you make a non-obvious tradeoff, record it in DECISIONS.md.
-- Update only your own row in TASKS.md when status changes, when blockers appear, and when verification is complete.
+- If you make a non-obvious tradeoff, record it in `.ai/DECISIONS.md`.
+- Update only your own row in `.ai/TASKS.md` when status changes, when blockers appear, and when verification is complete.
 - Put detailed progress, implementation notes, and handoff content into your own task file.
 - Verify your changes with the lightest meaningful checks available.
 - If verification is not possible, state exactly why.

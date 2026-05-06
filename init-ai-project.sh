@@ -42,7 +42,7 @@ done
 
 TARGET_DIR="${TARGET_DIR:-$(pwd)}"
 
-mkdir -p "$TARGET_DIR/prompts" "$TARGET_DIR/skills" "$TARGET_DIR/tasks"
+mkdir -p "$TARGET_DIR/.ai/prompts" "$TARGET_DIR/.ai/skills" "$TARGET_DIR/.ai/tasks"
 
 copy_file() {
   local source_file="$1"
@@ -61,18 +61,16 @@ copy_file() {
   printf '%s %s\n' "$action" "$target_file"
 }
 
-copy_file "$TEMPLATE_DIR/AGENTS.md" "$TARGET_DIR/AGENTS.md"
-copy_file "$TEMPLATE_DIR/PROJECT.md" "$TARGET_DIR/PROJECT.md"
-copy_file "$TEMPLATE_DIR/TASKS.md" "$TARGET_DIR/TASKS.md"
-copy_file "$TEMPLATE_DIR/DECISIONS.md" "$TARGET_DIR/DECISIONS.md"
-copy_file "$TEMPLATE_DIR/tasks/README.md" "$TARGET_DIR/tasks/README.md"
-copy_file "$TEMPLATE_DIR/tasks/TASK_TEMPLATE.md" "$TARGET_DIR/tasks/TASK_TEMPLATE.md"
-copy_file "$TEMPLATE_DIR/tasks/T-001.md" "$TARGET_DIR/tasks/T-001.md"
-copy_file "$TEMPLATE_DIR/tasks/T-002.md" "$TARGET_DIR/tasks/T-002.md"
-copy_file "$TEMPLATE_DIR/tasks/T-003.md" "$TARGET_DIR/tasks/T-003.md"
-copy_file "$TEMPLATE_DIR/prompts/planner.txt" "$TARGET_DIR/prompts/planner.txt"
-copy_file "$TEMPLATE_DIR/prompts/coder.txt" "$TARGET_DIR/prompts/coder.txt"
-copy_file "$TEMPLATE_DIR/prompts/reviewer.txt" "$TARGET_DIR/prompts/reviewer.txt"
-copy_file "$SKILL_SOURCE" "$TARGET_DIR/skills/ai-cli-project-management.md"
+copy_file "$TEMPLATE_DIR/ROOT_AGENTS.md" "$TARGET_DIR/AGENTS.md"
+copy_file "$TEMPLATE_DIR/.ai/WORKFLOW.md" "$TARGET_DIR/.ai/WORKFLOW.md"
+copy_file "$TEMPLATE_DIR/.ai/PROJECT.md" "$TARGET_DIR/.ai/PROJECT.md"
+copy_file "$TEMPLATE_DIR/.ai/TASKS.md" "$TARGET_DIR/.ai/TASKS.md"
+copy_file "$TEMPLATE_DIR/.ai/DECISIONS.md" "$TARGET_DIR/.ai/DECISIONS.md"
+copy_file "$TEMPLATE_DIR/.ai/tasks/README.md" "$TARGET_DIR/.ai/tasks/README.md"
+copy_file "$TEMPLATE_DIR/.ai/tasks/TASK_TEMPLATE.md" "$TARGET_DIR/.ai/tasks/TASK_TEMPLATE.md"
+copy_file "$TEMPLATE_DIR/.ai/prompts/planner.txt" "$TARGET_DIR/.ai/prompts/planner.txt"
+copy_file "$TEMPLATE_DIR/.ai/prompts/coder.txt" "$TARGET_DIR/.ai/prompts/coder.txt"
+copy_file "$TEMPLATE_DIR/.ai/prompts/reviewer.txt" "$TARGET_DIR/.ai/prompts/reviewer.txt"
+copy_file "$SKILL_SOURCE" "$TARGET_DIR/.ai/skills/ai-cli-project-management.md"
 
 printf '\nInitialized AI workflow in %s\n' "$TARGET_DIR"
