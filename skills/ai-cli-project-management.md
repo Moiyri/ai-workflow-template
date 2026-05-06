@@ -1,0 +1,59 @@
+# AI CLI Project Management
+
+## When To Use
+Use this skill when an AI agent is coordinating work across planning, implementation, review, and documentation in a software project.
+
+## Core Files
+- `AGENTS.md`: generic workflow contract, roles, and delivery rules
+- `PROJECT.md`: project-specific rules, commands, paths, and constraints
+- `TASKS.md`: active work list and status tracking
+- `tasks/`: one file per active task for detailed handoff, work log, and review notes
+- `DECISIONS.md`: durable tradeoffs and architectural choices
+- `prompts/planner.txt`: planning role prompt
+- `prompts/coder.txt`: implementation role prompt
+- `prompts/reviewer.txt`: review role prompt
+
+## Workflow
+1. Read `AGENTS.md` to understand scope, commands, and constraints.
+2. Read `PROJECT.md` for project-specific commands, paths, and operating rules.
+3. Read `TASKS.md` to identify active tasks, dependencies, and `Active Handoffs`.
+4. Read the relevant files in `tasks/` for detailed acceptance, scope, and handoff notes.
+5. Read `DECISIONS.md` to avoid revisiting settled tradeoffs.
+6. Use the planner prompt to decompose work, define acceptance, create task files, and prepare handoffs.
+7. Use the coder prompt to implement only ready tasks and write back status plus verification.
+8. Move completed implementation tasks to `REVIEW`, then use the reviewer prompt before calling work complete.
+
+## Planner / Coder Handoff
+- Planner writes executable summary rows into `TASKS.md`.
+- Planner maintains `Active Handoffs` as the assignment index for parallel work.
+- Planner creates or updates one task file per active task in `tasks/`.
+- Coder starts from their own `Active Handoffs` row, changes the task to `DOING`, and implements without expanding scope.
+- Coder writes the detailed implementation log and review handoff content into their own task file.
+- Coder updates only their own row in `TASKS.md` with the current status and a short summary note.
+- Coder records durable tradeoffs in `DECISIONS.md` and returns control to planner when reprioritization is needed.
+
+## Reviewer Contract
+- Reviewer starts only when a task is marked `REVIEW` or review limitations are explicitly requested.
+- Reviewer validates against the handoff row, task file, task acceptance criteria, changed files, and verification notes.
+- Reviewer reports findings first, then records a verdict: `Review passed`, `Review changes requested`, or `Review blocked`.
+- A task should not move to `DONE` until review passes or review limitations are documented.
+
+## Update Rules
+- Update `TASKS.md` when a task starts, is blocked, completes, or needs a new handoff.
+- Update the corresponding file in `tasks/` whenever detailed task instructions, work log, or review notes change.
+- Update `DECISIONS.md` when a choice is durable, non-obvious, or affects future work.
+- Update `PROJECT.md` when project commands, paths, or operating constraints change.
+- Update `AGENTS.md` only when the generic cross-project workflow contract changes.
+
+## Lightweight Operating Standard
+- Prefer small, verifiable changes over broad speculative rewrites.
+- Keep task descriptions concrete and outcome-oriented.
+- Write down assumptions when context is incomplete.
+- Treat review as a search for regressions, not a summary exercise.
+- Leave enough context that another agent can resume work without re-discovery.
+
+## Done Criteria
+- The requested outcome is implemented or clearly scoped.
+- Verification is recorded or limitations are explicit.
+- Task state is current.
+- Important tradeoffs are documented.
