@@ -17,13 +17,15 @@ Use this skill when an AI agent is coordinating work across planning, implementa
 ## Workflow
 1. Read `AGENTS.md` to understand scope, commands, and constraints.
 2. Read `.ai/WORKFLOW.md` for the shared workflow contract.
-3. Read `.ai/PROJECT.md` for project-specific commands, paths, and operating rules.
-4. Read `.ai/TASKS.md` to identify active tasks, dependencies, and `Active Handoffs`.
-5. Read the relevant files in `.ai/tasks/` for detailed acceptance, scope, and handoff notes.
-6. Read `.ai/DECISIONS.md` to avoid revisiting settled tradeoffs.
-7. Use the planner prompt to decompose work, define acceptance, create task files, and prepare handoffs.
-8. Use the coder prompt to implement only ready tasks and write back status plus verification.
-9. Move completed implementation tasks to `REVIEW`, then use the reviewer prompt before calling work complete.
+3. Explicitly read the matching role prompt under `.ai/prompts/` before starting work in that role; do not assume prompts are auto-loaded.
+4. Tell the user which role you are acting as, which prompt you read, and the main boundary you will respect in that work cycle.
+5. Read `.ai/PROJECT.md` for project-specific commands, paths, and operating rules.
+6. Read `.ai/TASKS.md` to identify active tasks, dependencies, and `Active Handoffs`.
+7. Read the relevant files in `.ai/tasks/` for detailed acceptance, scope, and handoff notes.
+8. Read `.ai/DECISIONS.md` to avoid revisiting settled tradeoffs.
+9. Use the planner prompt to decompose work, define acceptance, create task files, and prepare handoffs.
+10. Use the coder prompt to implement only ready tasks and write back status plus verification.
+11. Move completed implementation tasks to `REVIEW`, then use the reviewer prompt before calling work complete.
 
 ## Task Boundary
 - Use `.ai/TASKS.md` and `.ai/tasks/` for implementation work that changes code, features, runtime behavior, or other executable outcomes.
@@ -34,6 +36,8 @@ Use this skill when an AI agent is coordinating work across planning, implementa
 - Planner writes executable summary rows into `.ai/TASKS.md`.
 - Planner maintains `Active Handoffs` as the assignment index for parallel work.
 - Planner creates or updates one task file per active task in `.ai/tasks/`.
+- Planner must never write or edit production code, tests, or other implementation artifacts during planning.
+- Planner should tell the user that it is acting only as planner and will not participate in coding for that cycle.
 - Coder starts from their own `Active Handoffs` row, changes the task to `DOING`, and implements without expanding scope.
 - Coder writes the detailed implementation log and review handoff content into their own task file.
 - Coder updates only their own row in `.ai/TASKS.md` with the current status and a short summary note.

@@ -14,11 +14,21 @@ This project uses AI agents to plan, implement, review, and document work.
 - Reviewer: checks correctness, regressions, edge cases, and missing verification.
 - Owner: sets priorities, approves tradeoffs, and defines done.
 
+## Prompt Loading Rule
+- Agents must not assume `.ai/prompts/` is loaded automatically by the CLI or host environment.
+- Before starting work in any role, explicitly read the matching prompt file:
+  - Planner -> `.ai/prompts/planner.txt`
+  - Coder -> `.ai/prompts/coder.txt`
+  - Reviewer -> `.ai/prompts/reviewer.txt`
+- If an agent switches roles in the same session, it must re-read the prompt for the new role before continuing.
+- At the start of each role-specific work cycle, the agent should tell the user which role it is acting as, which prompt it read, and the key boundary it will respect.
+
 ## Planner / Coder Boundary
 - Planner owns decomposition, prioritization, sequencing, and acceptance criteria.
 - Planner assigns each active implementation task a bounded owner and scope.
 - Coder owns implementation, local verification, and delivery notes for ready tasks.
-- Planner does not write production code as part of planning.
+- Planner must never write, edit, or propose direct production-code changes as part of planning.
+- Planner must tell the user that it is acting only as planner and will not participate in coding for that work cycle.
 - Coder does not expand scope or silently redefine acceptance criteria.
 - Both agents must read `.ai/DECISIONS.md` before reopening settled tradeoffs.
 
@@ -30,24 +40,26 @@ This project uses AI agents to plan, implement, review, and document work.
 - If no issues are found, reviewer states that explicitly and records residual risks or testing gaps.
 
 ## Working Rules
-1. Read `.ai/PROJECT.md`, `.ai/TASKS.md`, the assigned task file in `.ai/tasks/`, and `.ai/DECISIONS.md` before starting significant work.
-2. Prefer small, testable, reversible changes.
-3. Use `.ai/TASKS.md` only for code, feature, behavior, or other implementation work that needs execution tracking.
-4. Prefer updating `.ai/PROJECT.md` directly for project-information changes such as commands, paths, conventions, or constraints; do not create a task unless the change drives real implementation work.
-5. Update `.ai/TASKS.md` when tracked implementation work changes status or scope.
-6. Record durable tradeoffs and architectural choices in `.ai/DECISIONS.md`.
-7. Do not overwrite user-authored content without explicit confirmation.
-8. Include verification commands and known risks in final delivery notes.
+1. Read the role-matching prompt in `.ai/prompts/` before starting significant work; do not assume it is already in memory.
+2. Tell the user which role you are acting as and the main boundary you will respect before doing substantial work.
+3. Read `.ai/PROJECT.md`, `.ai/TASKS.md`, the assigned task file in `.ai/tasks/`, and `.ai/DECISIONS.md` before starting significant work.
+4. Prefer small, testable, reversible changes.
+5. Use `.ai/TASKS.md` only for code, feature, behavior, or other implementation work that needs execution tracking.
+6. Prefer updating `.ai/PROJECT.md` directly for project-information changes such as commands, paths, conventions, or constraints; do not create a task unless the change drives real implementation work.
+7. Update `.ai/TASKS.md` when tracked implementation work changes status or scope.
+8. Record durable tradeoffs and architectural choices in `.ai/DECISIONS.md`.
+9. Do not overwrite user-authored content without explicit confirmation.
+10. Include verification commands and known risks in final delivery notes.
 
 ## Collaboration Loop
-1. Planner reads the request plus `AGENTS.md`, `.ai/WORKFLOW.md`, `.ai/PROJECT.md`, `.ai/TASKS.md`, and `.ai/DECISIONS.md`.
+1. Planner reads the request plus `AGENTS.md`, `.ai/WORKFLOW.md`, `.ai/prompts/planner.txt`, `.ai/PROJECT.md`, `.ai/TASKS.md`, and `.ai/DECISIONS.md`, then tells the user it is acting only as planner.
 2. Planner converts the request into concrete tasks in `.ai/TASKS.md` and creates or updates one task file per active task under `.ai/tasks/`.
 3. Planner fills the `Active Handoffs` section in `.ai/TASKS.md`, assigning distinct owners and scopes for parallel work.
-4. Each coder reads the handoff row addressed to them plus the corresponding task file, then changes the selected task to `DOING`.
+4. Each coder reads `.ai/prompts/coder.txt`, announces that it is acting as coder, then reads the handoff row addressed to them plus the corresponding task file and changes the selected task to `DOING`.
 5. Coders write implementation notes in their own task files and keep their own task row in `.ai/TASKS.md` in sync.
 6. Coder moves completed implementation work to `REVIEW` and fills the review handoff fields in the task file.
 7. Coder records durable tradeoffs in `.ai/DECISIONS.md` when implementation reveals a non-obvious choice.
-8. Reviewer reads the task row, task file, acceptance criteria, changed files, and verification notes, then records findings or approval.
+8. Reviewer reads `.ai/prompts/reviewer.txt`, announces that it is acting as reviewer, then reads the task row, task file, acceptance criteria, changed files, and verification notes and records findings or approval.
 9. If review finds issues, the task returns to `DOING` or `BLOCKED` with explicit notes in the same task file and summary row.
 10. If review passes, the task changes to `DONE` and planner prepares the next handoff.
 
