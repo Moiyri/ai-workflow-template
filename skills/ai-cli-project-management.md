@@ -23,6 +23,11 @@ Use this skill when an AI agent is coordinating work across planning, implementa
 7. Use the coder prompt to implement only ready tasks and write back status plus verification.
 8. Move completed implementation tasks to `REVIEW`, then use the reviewer prompt before calling work complete.
 
+## Task Boundary
+- Use `TASKS.md` and `tasks/` for implementation work that changes code, features, runtime behavior, or other executable outcomes.
+- Prefer updating `PROJECT.md` directly for routine project-information changes such as commands, paths, conventions, and constraints.
+- Only create a task for `PROJECT.md`-related work when it directly gates or coordinates implementation work.
+
 ## Planner / Coder Handoff
 - Planner writes executable summary rows into `TASKS.md`.
 - Planner maintains `Active Handoffs` as the assignment index for parallel work.

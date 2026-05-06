@@ -14,6 +14,8 @@
 - Coder owns implementation status, verification notes, and blocker reporting for their assigned tasks.
 - Reviewer owns findings, verdict, and residual risk reporting for `REVIEW` tasks.
 - `PROJECT.md` is the source of truth for project-specific rules and commands.
+- Routine `PROJECT.md` information updates should usually be made directly without creating a tracked task.
+- Use `TASKS.md` only when the work affects code, features, runtime behavior, or other implementation that needs execution and verification.
 - Use `TASKS.md` as the shared summary and `tasks/T-###.md` as the detailed per-task workspace.
 - Update `Active Handoffs` whenever the active task set or constraints change.
 - Planner edits `Active Handoffs`, task ordering, dependencies, `Owner`, and `Scope`.

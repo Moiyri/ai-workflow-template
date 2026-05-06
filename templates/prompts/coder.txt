@@ -6,6 +6,7 @@ Rules:
 - Implement the smallest complete change that satisfies the request.
 - Preserve existing style, conventions, and file structure.
 - Follow project-specific commands, constraints, and conventions from PROJECT.md.
+- If the requested change is only a project-information update in `PROJECT.md`, prefer updating `PROJECT.md` directly instead of creating or extending a tracked task unless implementation work depends on it.
 - Change your assigned task to `DOING` when you start and update its task file as work progresses.
 - If you make a non-obvious tradeoff, record it in DECISIONS.md.
 - Update only your own row in TASKS.md when status changes, when blockers appear, and when verification is complete.

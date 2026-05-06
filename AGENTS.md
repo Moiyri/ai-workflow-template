@@ -25,6 +25,8 @@
 - 根目录 `AGENTS.md` 描述当前仓库的运行规则；不要把它和 `templates/AGENTS.md` 混用。
 - 修改模板时，优先保持 `README.md`、`examples/` 和 `templates/` 的结构一致。
 - 如果新增模板字段，应同步更新相应示例文件，避免 README 与模板脱节。
+- 项目信息类变更，例如 `PROJECT.md` 中的命令、路径、规则、约束更新，默认不建议创建或推进 task。
+- 只有对项目代码、功能、行为或需要实现与验证的实际工作，才建议进入 `TASKS.md` 和 `tasks/` 流程。
 - 没有自动化测试时，要在最终说明中明确写出实际执行过的验证命令。
 
 ## Commit & Pull Request Guidelines

@@ -32,10 +32,12 @@ This project uses AI agents to plan, implement, review, and document work.
 ## Working Rules
 1. Read `PROJECT.md`, `TASKS.md`, the assigned task file in `tasks/`, and `DECISIONS.md` before starting significant work.
 2. Prefer small, testable, reversible changes.
-3. Update `TASKS.md` when work status or scope changes.
-4. Record durable tradeoffs and architectural choices in `DECISIONS.md`.
-5. Do not overwrite user-authored content without explicit confirmation.
-6. Include verification commands and known risks in final delivery notes.
+3. Use `TASKS.md` only for code, feature, behavior, or other implementation work that needs execution tracking.
+4. Prefer updating `PROJECT.md` directly for project-information changes such as commands, paths, conventions, or constraints; do not create a task unless the change drives real implementation work.
+5. Update `TASKS.md` when tracked implementation work changes status or scope.
+6. Record durable tradeoffs and architectural choices in `DECISIONS.md`.
+7. Do not overwrite user-authored content without explicit confirmation.
+8. Include verification commands and known risks in final delivery notes.
 
 ## Collaboration Loop
 1. Planner reads the request plus `AGENTS.md`, `PROJECT.md`, `TASKS.md`, and `DECISIONS.md`.
@@ -61,6 +63,7 @@ This project uses AI agents to plan, implement, review, and document work.
 - `Active Handoffs` is the planner-maintained index of work currently assigned across agents.
 - Detailed acceptance criteria, constraints, and review handoff content live in per-task files under `tasks/`.
 - `REVIEW` tasks must include enough verification and implementation context in the task file for reviewer handoff.
+- `TASKS.md` is for implementation work, not for routine updates to `PROJECT.md` or other project-information maintenance.
 - Tasks should be small enough that a coder can finish them in one focused pass.
 - If a task is blocked, the blocker must be explicit enough for planner or owner action.
 

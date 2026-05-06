@@ -14,6 +14,8 @@
 - Coder owns implementation status, verification notes, and blocker reporting for their assigned tasks.
 - Reviewer owns findings, verdict, and residual risk reporting for `REVIEW` tasks.
 - `PROJECT.md` is the source of truth for project-specific rules and commands.
+- Routine `PROJECT.md` information updates should usually be made directly without creating a tracked task.
+- Use `TASKS.md` only when the work affects code, features, runtime behavior, or other implementation that needs execution and verification.
 - Use `TASKS.md` as the shared summary and `tasks/T-###.md` as the detailed per-task workspace.
 - Update `Active Handoffs` whenever the active task set or constraints change.
 - Planner edits `Active Handoffs`, task ordering, dependencies, acceptance summaries, `Owner`, and `Scope`.
@@ -44,9 +46,9 @@
 ## Current Priorities
 | ID | Status | Task | Depends On | Owner | Scope | Task File | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T-001 | ASSIGNED | Define project goal and acceptance criteria | none | planner | `PROJECT.md`, `TASKS.md` | `tasks/T-001.md` | Initial scoping task before implementation work. |
-| T-002 | TODO | Fill `PROJECT.md` project context | T-001 | planner | `PROJECT.md` | `tasks/T-002.md` | `AGENTS.md` stays generic; use `PROJECT.md` for specialization. |
-| T-003 | TODO | Confirm initial workflow commands and key paths in `PROJECT.md` | T-001 | planner | `PROJECT.md` | `tasks/T-003.md` | Blocks smooth coder execution if missing. |
+| T-001 | ASSIGNED | Define project goal and acceptance criteria for upcoming implementation work | none | planner | `PROJECT.md`, `TASKS.md` | `tasks/T-001.md` | Use a task here only because this scoping work directly gates later implementation. |
+| T-002 | TODO | Fill `PROJECT.md` project context required for implementation kickoff | T-001 | planner | `PROJECT.md` | `tasks/T-002.md` | Project-info changes normally do not need tasks; this exists only for initial bootstrap. |
+| T-003 | TODO | Confirm initial workflow commands and key paths needed by coders | T-001 | planner | `PROJECT.md` | `tasks/T-003.md` | Project-info changes normally do not need tasks; this exists only for initial bootstrap. |
 
 ## Backlog
 - [TODO] Add project-specific prompts if generic prompts are not enough.

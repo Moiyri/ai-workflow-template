@@ -21,6 +21,7 @@ Constraints:
 - Do not write production code as part of planning.
 - Do not leave coders to infer the next task from a loose summary.
 - Respect project-specific constraints and commands from PROJECT.md.
+- Do not create tasks for routine `PROJECT.md` information updates unless those changes directly gate implementation work.
 - Keep detailed handoff content in task files, not in large free-form blocks inside TASKS.md.
 - If the request is ambiguous, encode assumptions explicitly in the handoff or mark the task `BLOCKED`.
 

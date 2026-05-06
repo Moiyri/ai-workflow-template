@@ -5,7 +5,7 @@
 它将不同类型的信息分开管理：
 - `AGENTS.md`：跨项目通用的协作协议
 - `PROJECT.md`：项目特定的规则、命令、路径和约束
-- `TASKS.md`：任务总览、状态和分配关系
+- `TASKS.md`：代码、功能和实现工作的任务总览、状态和分配关系
 - `tasks/`：单个任务的详细说明、工作日志和评审交接
 - `DECISIONS.md`：持久性的设计取舍和决策记录
 - `prompts/`：planner、coder、reviewer 的角色提示词
@@ -75,7 +75,7 @@ your-project/
 初始化完成后，建议按这个顺序开始：
 1. 先填写 `PROJECT.md`，补齐项目目标、技术栈、命令、路径和约束。
 2. 保持 `AGENTS.md` 通用，除非你真的要修改跨项目协作协议。
-3. 让 planner 更新 `TASKS.md`，创建或调整 `tasks/` 下的任务文件，并维护 `Active Handoffs`。
+3. 只有当后续工作涉及代码、功能或实现变更时，才让 planner 更新 `TASKS.md`，创建或调整 `tasks/` 下的任务文件，并维护 `Active Handoffs`。
 4. 让每个 coder 只处理分配给自己的任务，只更新自己的任务摘要行和任务文件。
 5. 让 reviewer 按 `PROJECT.md`、任务文件和验收标准进行评审。
 
@@ -132,7 +132,7 @@ your-project/
 每个角色的主要信息来源是：
 - `AGENTS.md`：跨项目通用协作协议
 - `PROJECT.md`：项目特定的工作规则
-- `TASKS.md`：当前任务总览、状态和分配关系
+- `TASKS.md`：代码、功能和实现工作的任务总览、状态和分配关系
 - `tasks/`：每个任务的详细 handoff、工作日志和评审记录
 - `DECISIONS.md`：持续生效的技术取舍和决策
 
@@ -140,17 +140,19 @@ your-project/
 
 1. 用户或 owner 提出需求。
 2. planner 读取 `AGENTS.md`、`PROJECT.md`、`TASKS.md` 和 `DECISIONS.md`。
-3. planner 更新 `TASKS.md` 的摘要行，并为活跃任务创建或修改对应的 `tasks/T-###.md`。
-4. planner 通过 `Active Handoffs` 分配并行任务，明确 `Owner` 和 `Scope`。
-5. 每个 coder 只处理分配给自己的任务，在自己的任务文件中记录实现过程，并在完成后把状态推进到 `REVIEW`。
-6. reviewer 评审 `REVIEW` 状态的任务，写入 verdict。
-7. planner 根据最新结果准备下一批 handoff。
+3. 如果需求只是更新项目命令、路径、约束或其他 `PROJECT.md` 信息，优先直接修改 `PROJECT.md`，通常不创建 task。
+4. 如果需求涉及代码、功能、行为或其他实现工作，planner 再更新 `TASKS.md` 的摘要行，并为活跃任务创建或修改对应的 `tasks/T-###.md`。
+5. planner 通过 `Active Handoffs` 分配并行任务，明确 `Owner` 和 `Scope`。
+6. 每个 coder 只处理分配给自己的任务，在自己的任务文件中记录实现过程，并在完成后把状态推进到 `REVIEW`。
+7. reviewer 评审 `REVIEW` 状态的任务，写入 verdict。
+8. planner 根据最新结果准备下一批 handoff。
 
 ## 并行协作说明
 
 这套模板支持多个 coder 并行工作。
 
 核心原则：
+- `PROJECT.md` 信息更新通常直接修改，不必默认进入 task 流程
 - `TASKS.md` 只做共享摘要，不放详细交接文本
 - 详细任务上下文写在 `tasks/T-###.md`
 - planner 负责分配、排序、依赖和 scope
@@ -192,6 +194,7 @@ your-project/
 
 如果某个项目已经用了这套模板，后续通常按下面的规则维护：
 - 项目命令、路径、规范变了，更新 `PROJECT.md`
+- 如果这些项目规则变更不涉及实现工作，通常不需要创建或推进 task
 - 任务状态和分配变了，更新 `TASKS.md`
 - 单个任务的详细进展、交接和评审变了，更新 `tasks/` 下对应任务文件
 - 出现长期有效的技术取舍，更新 `DECISIONS.md`
